@@ -35,4 +35,4 @@ canvas{display:block;width:100%;height:auto;border-radius:5px}
 .features div{display:flex;align-items:center;gap:8px}
 footer{background:#082d75;color:white;padding:22px max(20px,calc((100% - 1100px)/2));display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 footer strong{font:800 36px Arial;letter-spacing:-3px}footer small{width:100%;color:#d5e6ff}
-@media(max-width:760px){.site-header{padding:16px;gap:14px}.brand{min-width:105px;padding-right:12px}.brand-mark{font-size:35px}.brand-tag{font-size:9px}.header-copy h1{font-size:20px}.header-copy p{font-size:15px}.layout{grid-template-columns:1fr;margin:14px auto;padding:0 12px}.panel{padding:13px}.preview-panel{order:2}.editor{order:1}}
+@media(max-width:760px){.site-header{padding:16px;gap:14px}.brand{min-width:105px;padding-right:12px}.brand-mark{font-size:35px}.brand-tag{font-size:9px}.header-copy h1{font-size:20px}.header-copy p{font-size:15px}.layout{grid-template-columns:1fr;margin:14px auto;padding:0 12px}.panel{padding:13px}.preview-panel{order:-1}.editor{order:2}}

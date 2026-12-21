@@ -20,8 +20,8 @@ const W = canvas.width, H = canvas.height;
 
 // Editable areas are aligned to the approved concept template.
 // Fine-tune these coordinates after checking the first real device preview.
-const PHOTO = { x: 688, y: 153, w: 380, h: 650 };
-const NAME_AREA = { x: 245, y: 850, w: 360, h: 88 };
+const PHOTO = { x: 610, y: 120, w: 490, h: 725 };
+const NAME_AREA = { x: 238, y: 842, w: 390, h: 104 };
 
 function roundedRectPath(c, x, y, w, h, r) {
   c.beginPath();
@@ -63,6 +63,55 @@ function fitText(text, maxWidth, startSize, minSize=20, weight=700) {
   }
   return size;
 }
+
+function drawGreetingMessage() {
+  // Cover the old sample paragraph baked into the PNG and print the approved wording.
+  const area = { x: 76, y: 558, w: 548, h: 246 };
+  ctx.save();
+  const bg = ctx.createLinearGradient(area.x, area.y, area.x + area.w, area.y + area.h);
+  bg.addColorStop(0, "rgba(244,249,255,0.985)");
+  bg.addColorStop(1, "rgba(232,244,255,0.985)");
+  roundedRectPath(ctx, area.x, area.y, area.w, area.h, 16);
+  ctx.fillStyle = bg;
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,0.85)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  const message = "জ্ঞানভিত্তিক ও দক্ষ প্রজন্ম বিনির্মাণে এই উদ্যোগ হয়ে উঠুক এক অনন্য অনুঘটক। আধুনিক শিক্ষার প্রসারে IBDA-এর অগ্রযাত্রা হোক সাফল্যমণ্ডিত।";
+  const fontFamily = '"Hind Siliguri","Noto Sans Bengali",sans-serif';
+  let fontSize = 29;
+  const maxWidth = area.w - 48;
+  let lines = [];
+  while (fontSize >= 23) {
+    ctx.font = `600 ${fontSize}px ${fontFamily}`;
+    lines = [];
+    let line = "";
+    for (const word of message.split(/\s+/)) {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else line = test;
+    }
+    if (line) lines.push(line);
+    if (lines.length <= 5) break;
+    fontSize -= 1;
+  }
+  ctx.font = `600 ${fontSize}px ${fontFamily}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#082d75";
+  const lineHeight = fontSize * 1.35;
+  const totalHeight = lines.length * lineHeight;
+  let y = area.y + (area.h - totalHeight) / 2 + lineHeight / 2;
+  for (const line of lines) {
+    ctx.fillText(line, area.x + area.w / 2, y, maxWidth);
+    y += lineHeight;
+  }
+  ctx.restore();
+}
+
 function drawPersonalDetails() {
   const name=(nameInput.value||"আপনার নাম").trim();
   const designation=(designationInput.value||"আপনার পদবি").trim();
@@ -92,6 +141,7 @@ function render() {
   if(!template.complete || !template.naturalWidth) return;
   ctx.clearRect(0,0,W,H);
   ctx.drawImage(template,0,0,W,H);
+  drawGreetingMessage();
   drawPhoto();
   drawPersonalDetails();
   renderReady=true;
