@@ -22,7 +22,7 @@ const W = canvas.width, H = canvas.height;
 // Fine-tune these coordinates after checking the first real device preview.
 // Coordinates are calibrated for the updated 1122 × 1402 launch artwork.
 const PHOTO = { x: 678, y: 118, w: 425, h: 728 };
-const NAME_AREA = { x: 245, y: 770, w: 355, h: 105 };
+const NAME_AREA = { x: 245, y: 770, w: 355, h: 88 };
 function roundedRectPath(c, x, y, w, h, r) {
   c.beginPath();
   c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r);
